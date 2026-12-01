@@ -16,9 +16,9 @@
  '(org-hide-emphasis-markers t)
  '(package-selected-packages
    '(adaptive-wrap avy dockerfile-mode dumb-jump evil-collection evil-org
-		   evil-surround forge god-mode gptel helm-org-ql
-		   highlight-thing jinx markdown-mermaid minions
-		   org-tidy paredit slime solarized-theme
+		   evil-surround forge god-mode gptel hare-mode
+		   helm-org-ql highlight-thing jinx markdown-mermaid
+		   minions org-tidy paredit slime solarized-theme
 		   typescript-mode undo-tree vterm-anti-flicker-filter
 		   web-mode xterm-color yaml-mode))
  '(package-vc-selected-packages 'nil)

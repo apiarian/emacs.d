@@ -1610,7 +1610,25 @@ Prefix is defined by `my-magit-branch-prefix' in host-specific config."
   :custom
   (dumb-jump-force-searcher 'rg)
   :init
-  (add-hook 'xref-backend-functions #'dumb-jump-xref-activate))
+  (add-hook 'xref-backend-functions #'dumb-jump-xref-activate)
+  :config
+  ;; Hare: dumb-jump has no built-in support, so teach it .ha files + rules.
+  (add-to-list 'dumb-jump-language-file-exts
+               '(:language "hare" :ext "ha" :agtype nil :rgtype nil))
+  (add-to-list 'dumb-jump-language-aliases-alist '("hare" . "hare"))
+  (add-to-list 'dumb-jump-language-comments '(:comment "//" :language "hare"))
+  (dolist (rule '((:type "function" :regex "(export\\s+)?fn\\s+JJJ\\b"
+                   :tests ("fn test(x: int) void" "export fn test() void"))
+                  (:type "type" :regex "(export\\s+)?type\\s+JJJ\\s*="
+                   :tests ("type test = struct {" "export type test = int;"))
+                  (:type "variable" :regex "(export\\s+)?(def|let|const)\\s+JJJ\\b"
+                   :tests ("def test = 1;" "let test: int = 1;" "export const test = 2;"))))
+    (add-to-list 'dumb-jump-find-rules
+                 (append '(:language "hare" :supports ("ag" "grep" "rg" "ug" "git-grep"))
+                         rule))))
+
+;; Right-click menu (includes xref: go to definition / references / back).
+(context-menu-mode 1)
 
 (use-package go-ts-mode
   :if (memq 'go my-host-packages)
